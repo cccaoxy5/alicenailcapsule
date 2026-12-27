@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nail Capsule</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#412f2a;background:#faf6ee;font:15px/1.5 "Helvetica Neue",Arial,sans-serif}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.055;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='1' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+main{width:min(1040px,92%);margin:auto;padding:44px 0 70px}
+header{text-align:center}
+small,.tag,.serial{font:600 11px/1.5 "Courier New",monospace;letter-spacing:.13em;text-transform:uppercase}
+small{color:#915444}
+h1,h2,strong{font:normal 32px/1.1 Georgia,serif;letter-spacing:-.04em;margin:0}
+h1{font-size:clamp(44px,7vw,84px);margin:5px 0 34px}
+h1 em{color:#903e39}
+nav,#filters,.row,.dots,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav,.row{justify-content:space-between}
+nav{border-top:1px solid #dacebf;padding:19px 0 23px}
+button,input,textarea{color:inherit;font:inherit;border:1px solid #d8cbbf;background:transparent;border-radius:24px;padding:10px 17px}
+button{cursor:pointer;font-size:14px;transition:.2s}
+button:hover{border-color:#91463f}
+button:focus-visible{outline:3px solid #995836;outline-offset:3px}
+[aria-pressed=true],.primary{background:#73332f;border-color:#73332f;color:white}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tray{display:flex;align-items:center;justify-content:center;gap:4.8%;position:relative;aspect-ratio:2.45;overflow:hidden;border-radius:21px;background:linear-gradient(145deg,#fff6,transparent 55%,#73544610),var(--paper);box-shadow:inset 1px 2px 6px #69492e26,inset 0 -2px 2px #fff9}
+.tray img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.serial{position:absolute;left:15px;top:10px;color:#513a33bb;font-size:10px}
+.nail{position:relative;width:11%;height:60%;border-radius:50% 50% 44% 44% / 52% 52% 24% 24%;background:linear-gradient(100deg,#36140d44,transparent 22%,#fff2 42%,transparent 70%,#39191638),var(--paint,var(--a));box-shadow:inset 1px 2px 2px #fffc,inset -2px -4px 5px #41170e36,2px 6px 6px #57392840,5px 10px 14px #56312126}
+.nail:before{content:"";position:absolute;inset:7% 15% 24% 12%;border-radius:50%;background:radial-gradient(ellipse 11% 34% at 16% 44%,#fffe,transparent),radial-gradient(ellipse 13% 7% at 35% 14%,white,transparent);transform:rotate(8deg)}
+.nail:first-child{width:13%;height:56%;transform:rotate(-7deg) translateY(7%)}
+.nail:nth-child(2){transform:rotate(-3deg)}
+.nail:nth-child(3){height:65%}
+.nail:nth-child(4){transform:rotate(3deg)}
+.nail:nth-child(5){width:9%;height:49%;transform:rotate(7deg) translateY(10%)}
+.pink{--paint:linear-gradient(var(--b),var(--a) 55%,var(--c))}
+.pink:nth-child(even):after{content:"✦";position:absolute;left:31%;top:34%;font-size:21px;color:#fff9dd;text-shadow:0 1px 2px #ac6948}
+.eye{--paint:linear-gradient(135deg,var(--a) 18%,var(--b) 39%,var(--c) 50%,var(--b) 62%,var(--a) 85%)}
+.eye:nth-child(even){--paint:linear-gradient(45deg,var(--a) 13%,var(--b) 40%,var(--c),var(--a) 79%)}
+.dotsy:nth-child(even),.dotsy:nth-child(3){--paint:radial-gradient(circle,var(--a) 19%,transparent 21%) 0 0/33.33% 16.66%,var(--b)}
+.dotsy{border-radius:35% 35% 45% 45% / 16% 16% 25% 25%}
+.french{--paint:radial-gradient(ellipse 73% 87% at 50% 100%,var(--b) 95%,var(--c) 96% 99%,var(--a) 100%)}
+.french:nth-child(3){--paint:linear-gradient(var(--a),var(--c))}
+.info{padding:15px 13px 10px}
+.tag{color:#805447}
+strong{display:block;margin-top:4px;font-size:clamp(24px,3vw,33px)}
+.dots{gap:0}
+.dot{display:inline-block;width:23px;height:23px;border-radius:50%;background:var(--color);border:1px solid #fff;box-shadow:0 0 0 1px #56352618;margin-left:-3px}
+.arrow{font-size:21px}
+dialog{width:min(500px,94%);border:none;padding:23px;border-radius:26px;color:inherit;background:#fffaf2;box-shadow:0 24px 60px #28180833}
+dialog::backdrop{background:#33201d66;backdrop-filter:blur(5px)}
+#close{padding:3px 12px;font-size:24px}
+#preview{margin:16px 0}
+.tabs{gap:3px;flex-wrap:nowrap}
+.tabs button{flex:1;padding:10px 3px;border-radius:12px 12px 0 0;font-size:13px;border-bottom:none}
+#panel{background:white;padding:18px;border-radius:0 0 12px 12px;box-shadow:0 3px 8px #57392812;min-height:170px}
+#panel p{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}
+#panel .row{margin:6px 0}
+#panel button{margin:3px}
+h2{flex:1;overflow-wrap:anywhere}
+label{display:block;margin:11px 0;font-size:14px}
+input,textarea{display:block;width:100%;padding:8px;border-radius:9px;background:white}
+input[type=color]{height:44px;width:28%;padding:4px}
+form .primary{margin-top:16px}
+.ink{filter:grayscale(1) contrast(1.9)}
+.sketch{filter:grayscale(1) brightness(1.18) contrast(.8)}
+.sketch:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,#33231422 0 1px,transparent 1px 4px)}
+.swap img{filter:hue-rotate(135deg)}
+@media(max-width:760px){main{max-width:520px;padding-top:30px}#grid{grid-template-columns:1fr;gap:17px}nav{justify-content:center;gap:14px}#filters{justify-content:center;gap:5px}#filters button{padding:9px 11px;font-size:13px}h1{margin-bottom:21px}.info{padding:12px 8px 6px}.dot{width:20px;height:20px}dialog{padding:15px}}
+
+#grid{gap:42px 6%;padding:30px 2%}
+.case{display:flex;align-items:stretch;position:relative;isolation:isolate;border-radius:999px;aspect-ratio:3.2;padding:0;border:1px solid #fff;background:linear-gradient(#f6eee4,#fffefb 31%,#f5eee5 72%,#d8cbba);box-shadow:0 19px 20px -13px #64453155,inset 0 -4px 8px #87644820,inset 0 3px 4px white}
+.case:hover{transform:translateY(-5px) rotate(-1deg)}
+.cap{width:43%;border-radius:999px 10% 10% 999px;box-shadow:inset 0 3px 5px #fff9,inset -4px -8px 14px #41251942,3px 0 3px #4a2c2026;border-right:2px solid #fff8;background:linear-gradient(#fff3,#fff7 20%,transparent 48%,#30150526 85%,#fff4),var(--finish);display:grid;place-items:center;color:#fff9ed;font:36px Georgia;text-shadow:0 2px 4px #65352c40}
+.cap:before{content:'';position:absolute;top:10%;left:10%;width:28%;height:8%;border-radius:100%;background:linear-gradient(90deg,#fffa,transparent);filter:blur(2px)}
+.stamp{min-width:0;overflow-wrap:anywhere;padding-right:4%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+time{font:clamp(23px,3vw,34px) Georgia;letter-spacing:-.03em}
+.stamp small{letter-spacing:.08em;font-size:10px}
+#modal:has(#detail:not([hidden])){width:min(960px,95%)}
+#detail:not([hidden]){display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:center;margin-top:20px}
+#preview{background:var(--paper);border-radius:22px;padding:14px;box-shadow:inset 0 1px 5px #4e332327;margin:0;text-align:center}
+#preview .tray{background:none;box-shadow:none;aspect-ratio:3.1}
+#preview .tray:first-of-type{flex-direction:row-reverse}
+#preview img{width:100%;display:block;border-radius:14px;max-height:55vh;object-fit:contain}
+#preview .nail{padding:0;border:0}
+.nail[aria-pressed=true]{outline:2px solid #793f38;outline-offset:4px;translate:0 -3px}
+#paper{background:#fffefa;padding:22px 18px;box-shadow:0 6px 19px #52302120;border:1px solid #eadfcc;border-radius:5px;min-width:0}
+#facts{border-bottom:1px dashed #c9bcac;margin-bottom:14px;padding-bottom:14px;overflow-wrap:anywhere}
+#facts .row{margin:8px 0}
+#facts button{padding:0;margin:0;width:30px;height:30px}
+#panel{min-height:90px;padding:10px;overflow-wrap:anywhere}
+.tabs button{font-size:12px}
+@media(max-width:760px){#grid{gap:26px;padding-top:12px}#detail:not([hidden]){grid-template-columns:1fr;gap:14px;margin-top:12px}#paper{padding:12px}#preview{padding:9px}#preview .tray{aspect-ratio:3.35}.cap{font-size:26px}.stamp small{font-size:9px}time{font-size:clamp(20px,6vw,31px)}}
+</style>
+</head>
+<body>
+<main>
+<header><small>✦ &nbsp; My nail timeline &nbsp; ✦</small><h1>Nail <em>Capsule</em></h1></header>
+<nav aria-label="Collection"><div id="filters"></div><button class="primary" id="add">＋ New capsule</button></nav>
+<section id="grid" aria-label="Nail capsules"></section>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+<div class="row"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div>
+<div id="detail"><div id="preview"></div><div id="paper"><div id="facts"></div><div class="tabs" id="tabs"></div><div id="panel" aria-live="polite"></div></div></div>
+<form id="entry" hidden>
+<label>Title<input name="title" required maxlength="32" pattern=".*\S.*"></label>
+<label>Style<input name="style" list="styles" required maxlength="24" pattern=".*\S.*"></label><datalist id="styles"></datalist>
+<label>Date<input type="date" name="date" required></label>
+<label>Nail shape<input name="shape" required maxlength="30" value="Almond"></label>
+<label>Personal notes<textarea name="notes" maxlength="600"></textarea></label>
+Palette<div class="row"><input aria-label="Main color" type="color" value="#bd777d"><input aria-label="Second color" type="color" value="#f3cacc"><input aria-label="Accent color" type="color" value="#fff0df"></div>
+<button class="primary">Save capsule</button><p id="error" role="alert"></p>
+</form>
+</dialog>
+<script>
+// YOUR NAIL PHOTOS — replace each empty string with a relative path, e.g. "images/rose.jpg"
+const photos = {
+  rose: "",
+  olive: "",
+  cherry: "",
+  blue: ""
+};
+const presets = [
+ {title:"Rosewater",style:"Sheer Pink",art:"pink",photo:photos.rose,paper:"#efd5d1",colors:["#E694A1","#FFF1E7","#F5C5C0"],date:"2026-12-18",shape:"Almond",notes:"Two thin coats of jelly pink. Tiny gold stars on the index and ring fingers."},
+ {title:"Olive Silk",style:"Cat Eye",art:"eye",photo:photos.olive,paper:"#d9ddc7",colors:["#37412C","#899360","#F5E7AE"],date:"2026-11-23",shape:"Almond",notes:"Move the magnet diagonally for a soft ribbon of light. Alternate the angle on each nail."},
+ {title:"Cherry Picnic",style:"Retro Dots",art:"dotsy",photo:photos.cherry,paper:"#eed1c5",colors:["#921D2D","#FFF0D9","#D66355"],date:"2026-10-12",shape:"Soft square",notes:"A vintage picnic dress inspired this set. Keep the thumb and pinky solid cherry."},
+ {title:"Blue Porcelain",style:"French",art:"french",photo:photos.blue,paper:"#d2dfeb",colors:["#4777B3","#EAC9BD","#F7FAFF"],date:"2026-09-06",shape:"Almond",notes:"A fine white line under each blue tip, with a cloudy blue accent nail."}
+];
+const $=id=>document.getElementById(id);
+const modal=$('modal'),form=$('entry'),panel=$('panel');
+function el(tag,cls='',text=''){
+ const node=document.createElement(tag);node.className=cls;node.textContent=text;return node;
+}
+function btn(label,action,active){
+ const b=el('button','',label);b.type='button';b.onclick=action;
+ if(active!==undefined)b.setAttribute('aria-pressed',active);
+ return b;
+}
+let saved=[],current,filter='All';
+const key='nail-capsule-v1';
+try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[]}catch{}
+function showSet(mode=''){
+ const box=$('preview'),item=current;
+ box.replaceChildren();box.className=mode;box.style.setProperty('--paper',item.paper);
+ const colors=[...item.colors];
+ if(mode==='swap')colors.push(colors.shift());
+ colors.forEach((c,i)=>box.style.setProperty('--'+'abc'[i],c));
+ for(const hand of ['Left','Right']){
+ const row=el('div','tray');
+ box.append(el('small','',hand+' hand'),row);
+ ['thumb','index','middle','ring','pinky'].forEach((finger,i)=>{
+ const label=hand+' '+finger;
+ const nail=btn('',()=>{
+ box.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',n===nail));
+ $('selection').textContent=label+' · '+item.shape;
+ },false);
+ nail.className='nail '+item.art;nail.setAttribute('aria-label',label);row.append(nail);
+ });
+ }
+ if(item.photo){
+ const img=el('img');img.alt=item.title+' · both hands';
+ img.onload=()=>{if(current===item&&box.className===mode){box.replaceChildren(img);$('selection').textContent=item.shape+' · Full set'}};
+ img.src=item.photo;
+ }
+}
+function facts(){
+ const f=$('facts');f.replaceChildren();
+ for(const k of ['date','style']){
+ const row=el('div','row');row.append(el('small','',k),el('span','',current[k]));f.append(row);
+ }
+ const row=el('div','row'),swatches=el('div','dots'),code=el('code','',current.colors[0].toUpperCase());
+ current.colors.forEach(c=>{
+ const d=btn('',()=>code.textContent=c.toUpperCase());d.className='dot';d.style.setProperty('--color',c);d.setAttribute('aria-label',c);swatches.append(d);
+ });
+ row.append(swatches,code);const selection=el('div','tag',current.shape+' · Full set');selection.id='selection';
+ f.append(row,selection);
+}
+function dot(c){const d=el('span','dot');d.style.setProperty('--color',c);return d}
+function render(){
+ const items=[...presets,...saved].sort((a,b)=>b.date.localeCompare(a.date));
+ const styles=[...new Set(['All',...items.map(i=>i.style)])];
+ $('filters').replaceChildren();$('styles').replaceChildren();$('grid').replaceChildren();
+ styles.forEach(s=>{
+ if(s!=='All')$('styles').append(new Option(s,s));
+ $('filters').append(btn(s,e=>{
+ filter=s;
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',b===e.currentTarget);
+ draw();
+ },s===filter));
+ });
+ function draw(){
+ $('grid').replaceChildren();
+ items.forEach((item,i)=>{
+ if(filter!=='All'&&item.style!==filter)return;
+ const card=btn('',()=>openItem(item));card.className='case';
+ const cap=el('span','cap','✧ ✦');
+ const [a,b,c]=item.colors;
+ const finishes={pink:'linear-gradient(120deg,'+b+','+a+' 75%)',eye:'linear-gradient(125deg,'+a+','+b+' 40%,'+c+','+b+' 60%,'+a+')',dotsy:'radial-gradient(circle,'+b+' 12%,transparent 14%) 0 0/24px 24px,'+a,french:'linear-gradient(135deg,'+c+','+a+')'};
+ cap.style.setProperty('--finish',finishes[item.art]||a);
+ const stamp=el('span','stamp'),date=el('time','',item.date.split('-').join('.'));
+ date.dateTime=item.date;stamp.append(date,el('small','',item.title+' ↗'));
+ card.append(cap,stamp);card.dataset.date=item.date;$('grid').append(card);
+ });
+ }
+ draw();
+}
+$('close').onclick=()=>modal.close();
+function openItem(item){
+ current=item;form.hidden=true;$('detail').hidden=false;$('heading').textContent=item.title;
+ facts();showTab(0);modal.showModal();
+}
+function showTab(index){
+ const tabs=$('tabs');tabs.replaceChildren();
+ ['Archive Card','Palette Card','Remix Card'].forEach((s,i)=>tabs.append(btn(s,()=>{showTab(i);tabs.children[i].focus()},i===index)));
+ showSet();$('selection').textContent=current.shape+' · Full set';panel.replaceChildren();
+ function line(a,b){const r=el('div','row');r.append(a,el('span','',b));panel.append(r)}
+ if(index===0){
+ panel.append(el('small','','Personal notes'));
+ panel.append(el('p','',current.notes||'No notes yet.'));
+ }else if(index===1){
+ current.colors.forEach(c=>line(dot(c),c.toUpperCase()));
+ }else{
+ const status=el('p','','Choose a preview. Your original stays saved.');
+ for(const [label,mode] of [['Classic Ink Style','ink'],['Pencil Sketch','sketch'],['Swap Colors','swap'],['Original','']]){
+ panel.append(btn(label,e=>{
+ showSet(mode);
+ panel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget));
+ status.textContent=label+' preview';
+ },!mode));
+ }
+ panel.append(status);
+ }
+}
+$('add').onclick=()=>{
+ form.reset();$('error').textContent='';form.hidden=false;$('detail').hidden=true;
+ $('heading').textContent='New capsule';
+ const now=new Date();form.elements.date.value=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ modal.showModal();form.elements.title.focus();
+};
+form.onsubmit=e=>{
+ e.preventDefault();
+ const item=Object.fromEntries(new FormData(form));
+ item.title=item.title.trim();item.style=item.style.trim();
+ item.colors=Array.from(form.querySelectorAll('[type=color]'),input=>input.value);
+ item.paper=item.colors[1]+'66';
+ item.art=presets.find(p=>p.style===item.style)?.art||'pink';
+ const next=[...saved,item];
+ try{localStorage.setItem(key,JSON.stringify(next))}catch{$('error').textContent='Unable to save. Check browser storage permissions or available space.';return}
+ saved=next;filter='All';render();modal.close();Array.from($('grid').children).find(b=>b.dataset.date===item.date).focus();
+};
+render();
+</script>
+</body>
+</html>
